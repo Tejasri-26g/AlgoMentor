@@ -1,6 +1,6 @@
 # AlgoMentor
 
-AI-powered DSA learning tracker that scores **concept-level mastery** instead
+AI-powered DSA learning platform that scores **concept-level mastery** instead
 of raw solve count, and guides you through a curated problem list per topic
 with an AI hint button when you're stuck.
 
