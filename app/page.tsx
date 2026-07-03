@@ -18,11 +18,11 @@ export default async function HomePage() {
         Concept-level DSA mastery
       </p>
       <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] text-ink sm:text-6xl">
-        300 problems solved
+        Quality over quantity
         <br />
-        doesn&apos;t mean you&apos;re
+        Master each concept
         <br />
-        <span className="text-rust">interview-ready.</span>
+        <span className="text-rust">and you're interview-ready.</span>
       </h1>
       <p className="mt-6 max-w-xl text-lg text-ink/70">
         AlgoMentor tracks what you&apos;ve actually mastered, concept by concept —

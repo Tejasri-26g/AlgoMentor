@@ -3,25 +3,9 @@ import { Target, ListChecks, Flame, Trophy, ArrowUpRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { calculateMasteryByConcept } from "@/lib/mastery";
 import { MasteryChart } from "./MasteryChart";
+import { StreakValue } from "./StreakStat";
 
 export const dynamic = "force-dynamic";
-
-function computeStreak(solvedDates: string[]): number {
-  if (solvedDates.length === 0) return 0;
-  const daySet = new Set(solvedDates.map((iso) => new Date(iso).toISOString().slice(0, 10)));
-  let streak = 0;
-  const cursor = new Date();
-  for (;;) {
-    const key = cursor.toISOString().slice(0, 10);
-    if (daySet.has(key)) {
-      streak += 1;
-      cursor.setDate(cursor.getDate() - 1);
-    } else {
-      break;
-    }
-  }
-  return streak;
-}
 
 export default async function DashboardPage() {
   const supabase = createClient();
@@ -63,7 +47,6 @@ export default async function DashboardPage() {
   const weakest = ranked.length > 1 ? ranked[ranked.length - 1] : null;
 
   const solvedDates = (logs ?? []).filter((l) => l.status === "solved").map((l) => l.solved_at);
-  const streak = computeStreak(solvedDates);
 
   const headline =
     started.length === 0
@@ -87,7 +70,12 @@ export default async function DashboardPage() {
       icon: ListChecks,
       accent: "bg-gold",
     },
-    { label: "Day streak", value: `${streak}`, icon: Flame, accent: "bg-rust" },
+    {
+      label: "Day streak",
+      value: <StreakValue solvedDates={solvedDates} />,
+      icon: Flame,
+      accent: "bg-rust",
+    },
     {
       label: "Concepts strong",
       value: `${ranked.filter((r) => r.score >= 70).length}`,
